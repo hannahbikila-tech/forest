@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Frost Forge</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="app">
+    <section id="splashScreen" class="screen active">
+      <canvas id="splashCanvas" aria-hidden="true"></canvas>
+      <div class="studio-card">
+        <div class="banana-mark" aria-hidden="true"></div>
+        <p>AKSMITH STUDIOS</p>
+        <h1>Frost Forge</h1>
+      </div>
+    </section>
+
+    <section id="menuScreen" class="screen">
+      <canvas id="menuCanvas" aria-hidden="true"></canvas>
+      <div class="menu-card">
+        <p class="eyebrow">Snow Forest Survival</p>
+        <h2>Frost Forge</h2>
+        <p class="summary">Walk through the forest, chop wood, gather food, mine stone, and keep your campfire alive through the cold.</p>
+        <div class="best-row">
+          <span>Best Score</span>
+          <strong id="bestMenu">0</strong>
+        </div>
+        <button id="startButton" class="primary-button" type="button">Start Run</button>
+      </div>
+    </section>
+
+    <section id="gameScreen" class="screen">
+      <canvas id="gameCanvas" aria-label="Frost Forge game world"></canvas>
+
+      <div class="hud top-left">
+        <div>
+          <span>Score</span>
+          <strong id="scoreText">0</strong>
+        </div>
+        <div>
+          <span>Day</span>
+          <strong id="dayText">1</strong>
+        </div>
+        <div>
+          <span>Wood</span>
+          <strong id="woodText">0</strong>
+        </div>
+        <div>
+          <span>Food</span>
+          <strong id="foodText">0</strong>
+        </div>
+        <div>
+          <span>Stone</span>
+          <strong id="stoneText">0</strong>
+        </div>
+      </div>
+
+      <div class="hud top-right">
+        <label>
+          <span>Warmth</span>
+          <meter id="warmthMeter" min="0" max="100" value="100"></meter>
+        </label>
+        <label>
+          <span>Hunger</span>
+          <meter id="hungerMeter" min="0" max="100" value="100"></meter>
+        </label>
+        <label>
+          <span>Campfire</span>
+          <meter id="fireMeter" min="0" max="100" value="55"></meter>
+        </label>
+      </div>
+
+      <p id="messageText" class="message">Find a tree and press E to chop.</p>
+
+      <div class="mobile-controls" aria-label="Mobile controls">
+        <div class="move-pad">
+          <button data-move="up" type="button">Up</button>
+          <button data-move="left" type="button">Left</button>
+          <button data-move="down" type="button">Down</button>
+          <button data-move="right" type="button">Right</button>
+        </div>
+        <div class="action-pad">
+          <button id="useButton" type="button">Use</button>
+          <button id="feedButton" type="button">Fire</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="gameOverScreen" class="screen">
+      <canvas id="overCanvas" aria-hidden="true"></canvas>
+      <div class="menu-card">
+        <p class="eyebrow danger">Run Ended</p>
+        <h2>The fire went quiet.</h2>
+        <p id="resultText" class="summary">You survived 1 day.</p>
+        <div class="final-score" id="finalScore">0</div>
+        <button id="restartButton" class="primary-button" type="button">Play Again</button>
+        <button id="menuButton" class="plain-button" type="button">Main Menu</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
